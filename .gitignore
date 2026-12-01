@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test, type-check and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Model weights and checkpoints (download with scripts/fetch_models.py or mount them)
+models/*.pth
+models/*.pt
+models/*.ckpt
+models/*.onnx
+models/*.safetensors
+
+# Datasets and cached downloads (fetch with scripts/fetch_samples.py)
+data/cache/
+data/samples/
+data/uploads/
+docs/
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local Docker overrides
+docker-compose.override.yml

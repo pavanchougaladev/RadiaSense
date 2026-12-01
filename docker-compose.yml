@@ -1,0 +1,56 @@
+name: radiasense
+
+services:
+  api:
+    build:
+      context: .
+      args:
+        INSTALL_TORCH: cpu
+    image: radiasense:latest
+    command: ["uvicorn", "radiasense.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3-flash-preview}
+      CLIP_MODEL: ${CLIP_MODEL:-openai/clip-vit-base-patch32}
+      RADIASENSE_BRAIN_MODEL: ${RADIASENSE_BRAIN_MODEL:-models/brain_tumor_cnn.pth}
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data
+      - hf-cache:/home/appuser/.cache/huggingface
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      args:
+        INSTALL_TORCH: cpu
+    image: radiasense:latest
+    command:
+      - streamlit
+      - run
+      - app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+    ports:
+      - "8501:8501"
+    environment:
+      RADIASENSE_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  hf-cache:

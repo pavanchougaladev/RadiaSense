@@ -223,6 +223,19 @@ file.
 | `RADIASENSE_API_URL` | `http://127.0.0.1:8000` | API URL used by the dashboard. |
 | `RADIASENSE_BRAIN_MODEL` | `models/brain_tumor_cnn.pth` | Optional brain-MRI checkpoint. |
 
+### Secrets
+
+Credentials belong **only** in the local `.env` file. Never place an API key in
+`app.py`, `radiasense/*.py`, `docker-compose.yml`, the README, tests or committed
+configuration.
+
+- `.env` is excluded by both `.gitignore` and `.dockerignore`.
+- `.env.example` contains blank placeholders and is safe to commit.
+- Docker Compose passes `${GEMINI_API_KEY}` from your environment or `.env` at
+  runtime; the value is not baked into the image.
+- If a key is ever committed or shared, revoke and rotate it immediately. Removing
+  it from a later commit does not remove it from git history.
+
 Optional experimental brain-tumour weights:
 
 ```bash
