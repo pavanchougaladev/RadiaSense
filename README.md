@@ -9,22 +9,6 @@ quality assessment, optional local CLIP inference, an optional Gemini vision
 model and a deterministic safety gate behind a FastAPI service and a Streamlit
 dashboard.
 
-## Contents
-
-- [Features](#features)
-- [Pipeline](#pipeline)
-- [ResSIFT image enhancement](#ressift-image-enhancement)
-- [Quick start](#quick-start)
-- [Docker](#docker)
-- [Configuration](#configuration)
-- [API](#api)
-- [Workspaces](#workspaces)
-- [Sample data](#sample-data)
-- [Model components](#model-components)
-- [Testing](#testing)
-- [Limitations and safety](#limitations-and-safety)
-- [Repository layout](#repository-layout)
-
 ## Features
 
 - **Multi-agent review pipeline** — image QC, quality-gated enhancement,
